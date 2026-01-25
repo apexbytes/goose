@@ -22,7 +22,8 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "public/sofia-pro/style.css"
             ]
           },
           "configurations": {
@@ -81,5 +82,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "b835b789-cc5c-46b9-87d2-fd113afaed09"
   }
 }

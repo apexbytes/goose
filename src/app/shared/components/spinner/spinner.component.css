@@ -1,0 +1,106 @@
+.spinner-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.spinner-progress {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+.spinner-bar {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: relative;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.spinner-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--primary);
+  transform-origin: left;
+  animation: Spinner 2s infinite linear;
+}
+
+.spinner-slider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary), 0 0 5px var(--primary);
+  transform: rotate(3deg) translate(0px, -4px);
+  animation: spinnerPulse 2s infinite ease;
+}
+
+/* Loading states */
+.spinner-bar.loading {
+  transform: scaleX(0.7);
+}
+
+.spinner-bar.complete {
+  transform: scaleX(1);
+  transition: transform 0.3s ease;
+}
+
+.spinner-bar.complete .spinner-slider {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* Animations */
+@keyframes spinner {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spinnerPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Error state */
+.spinner-bar.error {
+  background: var(--danger);
+}
+
+.spinner-bar.error .spinner-slider {
+  background: var(--danger);
+  animation: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .spinner-container {
+    height: 2px;
+  }
+}
