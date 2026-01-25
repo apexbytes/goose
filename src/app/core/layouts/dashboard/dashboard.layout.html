@@ -1,0 +1,99 @@
+<nav class="sidebar">
+  <div class="logo" routerLink="/">
+    <img src="/goose.png" width="40" alt="logo">
+    <span>Goose</span>
+  </div>
+
+  <button class="floating-toggle" (click)="toggleSidebar()" aria-label="Toggle sidebar">
+    <i class="ph ph-caret-left"></i>
+  </button>
+
+  <div class="nav-item-with-toggle">
+    <a routerLink="/d/home" routerLinkActive="active" class="nav-link">
+      <i class="ph ph-squares-four"></i> <span>Dashboard</span>
+    </a>
+  </div>
+
+  <a routerLink="/d/categories" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-list"></i> <span>Categories</span>
+  </a>
+
+  <a routerLink="/d/roles" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-shield-check"></i> <span>Roles</span>
+  </a>
+
+  <a routerLink="/d/users" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-users"></i> <span>Users</span>
+  </a>
+
+  <a routerLink="/d/blog" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-article"></i> <span>Blog</span>
+  </a>
+
+  <a routerLink="/d/partners" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-handshake"></i> <span>Partners</span>
+  </a>
+
+  <a routerLink="/d/testimonials" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-quotes"></i> <span>Testimonials</span>
+  </a>
+
+  <a routerLink="/d/vehicles" routerLinkActive="active" class="nav-link">
+    <i class="ph ph-car"></i> <span>Vehicles</span>
+  </a>
+
+  <div class="sidebar-footer">
+    <a routerLink="/d/help" routerLinkActive="active" class="nav-link">
+      <i class="ph ph-question"></i> <span>Help</span>
+    </a>
+  </div>
+</nav>
+
+<main class="main-content">
+  <header>
+    <div class="search-bar">
+      <i class="ph ph-magnifying-glass"></i>
+      <input
+        type="text"
+        placeholder="Search..."
+      />
+    </div>
+    <div class="header-actions">
+      <i class="ph ph-bell" style="font-size: 1.2rem"></i>
+      <div class="user-dropdown-wrapper">
+        <div class="user-info" (click)="toggleUserDropdown()">
+          <div style="
+                width: 30px;
+                height: 30px;
+                background: orange;
+                border-radius: 50%;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+              ">F</div>
+          <span style="font-size: 0.9rem">Farhan Khamran</span>
+          <i class="ph ph-caret-down" style="font-size: 0.8rem; color: #888;"></i>
+        </div>
+
+        @if (isUserDropdownOpen) {
+          <div class="dropdown-menu">
+            <a routerLink="/d/profile" class="dropdown-item">
+              <i class="ph ph-user"></i> Profile
+            </a>
+            <a routerLink="#" class="dropdown-item">
+              <i class="ph ph-gear"></i> Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <a routerLink="/auth/login" class="dropdown-item danger">
+              <i class="ph ph-sign-out"></i> Logout
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <router-outlet/>
+</main>

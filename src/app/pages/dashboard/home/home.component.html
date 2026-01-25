@@ -1,0 +1,138 @@
+<div class="dashboard-container">
+  <div class="grid-row stats-overview">
+    <!-- Primary Stat Card -->
+    <div class="card verification-summary">
+      <h3>Total Users</h3>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div class="big-number">{{ stats.counts.users }}</div>
+      </div>
+
+      <div class="status-row">
+        <span>
+          <i class="ph ph-trend-up" style="color: var(--success)"></i>
+          Growth ({{ stats.windowDays }} days)
+        </span>
+        <div style="display: flex; gap: 10px">
+          <span class="badge green">+{{ stats.changePct.users }}%</span>
+        </div>
+      </div>
+      <div class="status-row">
+        <span>
+          <i class="ph ph-chat-circle-dots" style="color: var(--primary)"></i>
+          Active Comments
+        </span>
+        <div style="display: flex; gap: 10px">
+          <span>{{ stats.counts.comments }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="card">
+      <div class="stats-grid">
+        @for (stat of statEntries; track stat.label) {
+          <div class="stat-item">
+            <h4>{{ stat.label }}</h4>
+            <div class="value">{{ stat.count }}</div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                [style.width.%]="stat.pct > 100 ? 100 : stat.pct"
+                [style.background]="stat.pct > 0 ? 'var(--success)' : '#ddd'"
+              ></div>
+            </div>
+            <div
+              style="font-size: 0.75rem; margin-top: 5px;"
+              [style.color]="stat.pct > 0 ? 'var(--success)' : '#888'"
+            >
+              {{ stat.pct }}%
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- System Overview & Detailed Lists -->
+  <div class="grid-row" style="grid-template-columns: 2fr 1fr">
+    <div class="card">
+      <div class="table-row table-header">
+        <span>Entity</span>
+        <span>Total Count</span>
+        <span>Change</span>
+        <span>Status</span>
+      </div>
+      @for (stat of statEntries; track stat.label) {
+        <div class="table-row">
+          <span><i class="ph {{stat.icon}}"></i> {{ stat.label }}</span>
+          <span>{{ stat.count }}</span>
+          <span>{{ stat.pct }}%</span>
+          <span>
+            @if (stat.pct > 0) {
+              <span class="badge green">Growing</span>
+            } @else {
+              <span class="badge" style="background: #f0f0f0; color: #666;">Stable</span>
+            }
+          </span>
+        </div>
+      }
+    </div>
+
+    <div class="card">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+        "
+      >
+        <h3>System Health</h3>
+        <span class="badge" [class.red]="stats.counts.system_errors > 0" [class.green]="stats.counts.system_errors === 0">
+          {{ stats.counts.system_errors > 0 ? 'Attention' : 'Healthy' }}
+        </span>
+      </div>
+      @if (stats.counts.system_errors === 0) {
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--success);
+            text-align: center;
+            margin: 20px 0;
+          "
+        >
+          <i class="ph ph-check-circle" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+          All systems operational
+        </p>
+      } @else {
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--danger);
+            text-align: center;
+            margin: 20px 0;
+          "
+        >
+          <i class="ph ph-warning-circle" style="font-size: 2rem; display: block; margin-bottom: 10px;"></i>
+          {{ stats.counts.system_errors }} system errors detected
+        </p>
+      }
+      
+      <h4 style="font-size: 0.9rem; margin-bottom: 10px; margin-top: 20px;">
+        Quick Actions
+      </h4>
+      <div style="font-size: 0.9rem; color: var(--primary); cursor: pointer; margin-bottom: 8px;">
+        <i class="ph ph-arrows-clockwise"></i> Run Diagnostics
+      </div>
+      <div style="font-size: 0.9rem; color: var(--primary); cursor: pointer;">
+        <i class="ph ph-file-text"></i> View Logs
+      </div>
+    </div>
+  </div>
+</div>

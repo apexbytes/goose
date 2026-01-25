@@ -1,0 +1,142 @@
+<div class="dashboard-container">
+  <div class="profile-header card" style="margin-bottom: var(--space-6); display: flex; align-items: center; gap: var(--space-6);">
+    <div style="
+        width: 100px;
+        height: 100px;
+        background: orange;
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: bold;
+      ">
+      {{ user.firstName.charAt(0) }}
+    </div>
+    <div style="flex: 1;">
+      <h1 style="font-size: 1.5rem; font-weight: 600; margin-bottom: var(--space-1); color: #333;">
+        {{ user.firstName }} {{ user.lastName }}
+      </h1>
+      <p style="color: #888; font-size: 0.95rem; margin-bottom: var(--space-2);">
+        {{ user.email }} • {{ user.companyName }}
+      </p>
+      <div style="display: flex; gap: var(--space-2);">
+        <span class="status-badge verified">
+          {{ user.roles[0].name }}
+        </span>
+        <span class="status-badge" [class.verified]="user.status === 'ACTIVE'">
+          {{ user.status }}
+        </span>
+      </div>
+    </div>
+    <div>
+      <button class="btn" [class.btn-primary]="!isEditMode" [class.btn-secondary]="isEditMode" (click)="toggleEditMode()">
+        <i class="ph" [class.ph-pencil-simple]="!isEditMode" [class.ph-x]="isEditMode"></i>
+        {{ isEditMode ? 'Cancel' : 'Edit Profile' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    @if (!isEditMode) {
+      <div class="profile-details">
+        <h3 style="margin-bottom: var(--space-4); font-size: 1.1rem; color: #333; padding-bottom: var(--space-2); border-bottom: 1px solid #f0f0f0;">
+          Personal Information
+        </h3>
+        
+        <div class="grid-row" style="grid-template-columns: repeat(2, 1fr); gap: var(--space-6);">
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: var(--space-1);">Username</label>
+            <div style="font-weight: 500; color: #333;">{{ user.username }}</div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: var(--space-1);">Mobile</label>
+            <div style="font-weight: 500; color: #333;">{{ user.mobileNumber || '-' }}</div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: var(--space-1);">City</label>
+            <div style="font-weight: 500; color: #333;">{{ user.city || '-' }}</div>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: var(--space-1);">Country</label>
+            <div style="font-weight: 500; color: #333;">{{ user.country || '-' }}</div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-6);">
+          <label style="display: block; font-size: 0.85rem; color: #888; margin-bottom: var(--space-1);">Bio</label>
+          <p style="color: #333; line-height: 1.5;">{{ user.bio || 'No bio provided.' }}</p>
+        </div>
+      </div>
+    } @else {
+      <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="form-layout">
+        <h3 style="margin-bottom: var(--space-4); font-size: 1.1rem; color: #333; padding-bottom: var(--space-2); border-bottom: 1px solid #f0f0f0;">
+          Edit Information
+        </h3>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input type="text" class="form-input" formControlName="firstName">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input type="text" class="form-input" formControlName="lastName">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" formControlName="email">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">Mobile Number</label>
+              <input type="text" class="form-input" formControlName="mobileNumber">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">Company Name</label>
+              <input type="text" class="form-input" formControlName="companyName">
+            </div>
+          </div>
+          <div class="form-col">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input type="text" class="form-input" formControlName="city">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <input type="text" class="form-input" formControlName="country">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea class="form-textarea" formControlName="bio" rows="4"></textarea>
+        </div>
+
+        <div class="form-actions" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" (click)="toggleEditMode()">Cancel</button>
+          <button type="submit" class="btn btn-primary" [disabled]="profileForm.invalid">
+            <i class="ph ph-check"></i> Save Changes
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

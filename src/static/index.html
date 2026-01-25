@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shufti Dashboard Clone</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="sidebar">
+      <div class="logo"><i class="ph ph-circle-notch"></i> Shufti</div>
+
+      <button class="floating-toggle" aria-label="Toggle sidebar">
+          <i class="ph ph-caret-right"></i>
+        </button>
+      <div class="nav-item-with-toggle">
+        <a href="#" class="nav-link active">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+      </div>
+      <a href="customers.html" class="nav-link"> <i class="ph ph-users"></i> Customers </a>
+      <a href="#" class="nav-link"> <i class="ph ph-file-text"></i> Reports </a>
+      <a href="form.html" class="nav-link">
+        <i class="ph ph-magnifying-glass"></i> Manual Review
+      </a>
+      <a href="#" class="nav-link">
+        <i class="ph ph-credit-card"></i> Billing
+      </a>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-link">
+          <i class="ph ph-chat-centered-text"></i> Feedback
+        </a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header>
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input
+            type="text"
+            placeholder="Search any Reference/Email/Name/Customer ID"
+          />
+        </div>
+        <div class="header-actions">
+          <span>Production Account</span>
+          <i
+            class="ph ph-toggle-right"
+            style="color: var(--success); font-size: 1.5rem"
+          ></i>
+          <i class="ph ph-gift" style="font-size: 1.2rem"></i>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div
+              style="
+                width: 30px;
+                height: 30px;
+                background: orange;
+                border-radius: 50%;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+              "
+            >
+              H
+            </div>
+            <span style="font-size: 0.9rem">Haris Rehman</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+        <div class="grid-row stats-overview">
+          <div class="card verification-summary">
+            <h3>Total Verifications</h3>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+              "
+            >
+              <div class="big-number">7</div>
+            </div>
+
+            <div class="status-row">
+              <span
+                ><i
+                  class="ph ph-check-circle"
+                  style="color: var(--success)"
+                ></i>
+                Verified</span
+              >
+              <div style="display: flex; gap: 10px">
+                <span>6</span>
+                <span class="badge green">86%</span>
+              </div>
+            </div>
+            <div class="status-row">
+              <span
+                ><i class="ph ph-x-circle" style="color: var(--danger)"></i>
+                Declined</span
+              >
+              <div style="display: flex; gap: 10px">
+                <span>0</span>
+                <span class="badge red">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stats-grid">
+              <div class="stat-item">
+                <h4>Timeout</h4>
+                <div class="value">1</div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 14%; background: var(--success)"
+                  ></div>
+                </div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: var(--success);
+                    margin-top: 5px;
+                  "
+                >
+                  14%
+                </div>
+              </div>
+              <div class="stat-item">
+                <h4>Found</h4>
+                <div class="value">1</div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 14%; background: var(--success)"
+                  ></div>
+                </div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: var(--success);
+                    margin-top: 5px;
+                  "
+                >
+                  14%
+                </div>
+              </div>
+              <div class="stat-item">
+                <h4>Not Found</h4>
+                <div class="value">1</div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 14%; background: var(--success)"
+                  ></div>
+                </div>
+                <div
+                  style="
+                    font-size: 0.75rem;
+                    color: var(--success);
+                    margin-top: 5px;
+                  "
+                >
+                  14%
+                </div>
+              </div>
+              <div class="stat-item">
+                <h4>Pending</h4>
+                <div class="value">0</div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    style="width: 0%; background: #ddd"
+                  ></div>
+                </div>
+                <div style="font-size: 0.75rem; color: #888; margin-top: 5px">
+                  0%
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-row" style="grid-template-columns: 2fr 1fr">
+          <div class="card">
+            <div class="table-row table-header">
+              <span>Services Used</span>
+              <span>Verified</span>
+              <span>Declined</span>
+              <span>Total</span>
+            </div>
+            <div class="table-row">
+              <span><i class="ph ph-chart-bar"></i> KYB Service</span>
+              <span>2</span>
+              <span>0</span>
+              <span>2</span>
+            </div>
+            <div class="table-row">
+              <span
+                ><i class="ph ph-file-text"></i> Individual AML Screening</span
+              >
+              <span>2</span>
+              <span>0</span>
+              <span>2</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+              "
+            >
+              <h3>Pay Per Service</h3>
+              <span style="font-weight: bold">$7.4</span>
+            </div>
+            <p
+              style="
+                font-size: 0.85rem;
+                color: #888;
+                text-align: center;
+                margin: 20px 0;
+              "
+            >
+              There are no records to show
+            </p>
+            <h4 style="font-size: 0.9rem; margin-bottom: 10px">
+              Additional Services
+            </h4>
+            <div style="font-size: 0.9rem; color: #555">Facial Biometrics</div>
+            <div style="font-size: 0.9rem; color: #555; margin-top: 5px">
+              Document Verification
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

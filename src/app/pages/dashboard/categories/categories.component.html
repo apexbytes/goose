@@ -1,0 +1,74 @@
+<div class="dashboard-container" (click)="closeAllMenus()">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    "
+  >
+    <h1 style="font-size: 1.5rem; color: #333; font-weight: 600">
+      Categories
+    </h1>
+    <button
+      (click)="onCreate()"
+      style="
+        background: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      "
+    >
+      <i class="ph ph-plus"></i> Add Category
+    </button>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrapper">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Slug</th>
+            <th>Description</th>
+            <th>Parent ID</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of categories; track category.id) {
+            <tr>
+              <td data-label="Name" style="font-weight: 600;">{{ category.name }}</td>
+              <td data-label="Slug">{{ category.slug }}</td>
+              <td data-label="Description">{{ category.description }}</td>
+              <td data-label="Parent ID">{{ category.parentId || '-' }}</td>
+              <td data-label="Created At">{{ category.createdAt | date:'mediumDate' }}</td>
+              <td data-label="Actions">
+                <div class="action-menu-container">
+                  <button class="action-trigger" aria-label="More actions" (click)="toggleMenu(category, $event)">
+                    <i class="ph ph-dots-three-vertical"></i>
+                  </button>
+                  <div class="action-menu" [class.active]="category.isMenuOpen" (click)="$event.stopPropagation()">
+                    <a href="javascript:void(0)" class="action-item" (click)="onEdit(category)">
+                      <i class="ph ph-pencil"></i> Edit
+                    </a>
+                    <a href="javascript:void(0)" class="action-item" (click)="onDelete(category)">
+                      <i class="ph ph-trash"></i> Delete
+                    </a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers - Shufti Dashboard</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="sidebar">
+      <div class="logo"><i class="ph ph-circle-notch"></i> Shufti</div>
+
+      <div class="nav-item-with-toggle">
+        <a href="index.html" class="nav-link">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+        <button class="floating-toggle" aria-label="Toggle sidebar">
+          <i class="ph ph-caret-right"></i>
+        </button>
+      </div>
+      <a href="customers.html" class="nav-link active">
+        <i class="ph ph-users"></i> Customers
+      </a>
+      <a href="#" class="nav-link"> <i class="ph ph-file-text"></i> Reports </a>
+      <a href="#" class="nav-link">
+        <i class="ph ph-magnifying-glass"></i> Manual Review
+      </a>
+      <a href="#" class="nav-link">
+        <i class="ph ph-credit-card"></i> Billing
+      </a>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-link">
+          <i class="ph ph-chat-centered-text"></i> Feedback
+        </a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header>
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input
+            type="text"
+            placeholder="Search any Reference/Email/Name/Customer ID"
+          />
+        </div>
+        <div class="header-actions">
+          <span>Production Account</span>
+          <i
+            class="ph ph-toggle-right"
+            style="color: var(--success); font-size: 1.5rem"
+          ></i>
+          <i class="ph ph-gift" style="font-size: 1.2rem"></i>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div
+              style="
+                width: 30px;
+                height: 30px;
+                background: orange;
+                border-radius: 50%;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+              "
+            >
+              H
+            </div>
+            <span style="font-size: 0.9rem">Haris Rehman</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+          "
+        >
+          <h1 style="font-size: 1.5rem; color: #333; font-weight: 600">
+            Customers
+          </h1>
+          <button
+            style="
+              background: var(--primary);
+              color: white;
+              padding: 10px 20px;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              font-weight: 500;
+            "
+          >
+            <i class="ph ph-plus"></i> Add Customer
+          </button>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-wrapper">
+            <table class="responsive-table">
+              <thead>
+                <tr>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>Status</th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="First Name">John</td>
+                  <td data-label="Last Name">Doe</td>
+                  <td data-label="Email">john.doe@example.com</td>
+                  <td data-label="Mobile">+1 234 567 8900</td>
+                  <td data-label="Status">
+                    <span class="status-badge verified">Verified</span>
+                  </td>
+                  <td data-label="Role">Admin</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="First Name">Sarah</td>
+                  <td data-label="Last Name">Smith</td>
+                  <td data-label="Email">sarah.smith@example.com</td>
+                  <td data-label="Mobile">+1 345 678 9012</td>
+                  <td data-label="Status">
+                    <span class="status-badge pending">Pending</span>
+                  </td>
+                  <td data-label="Role">User</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="First Name">Michael</td>
+                  <td data-label="Last Name">Johnson</td>
+                  <td data-label="Email">michael.j@example.com</td>
+                  <td data-label="Mobile">+1 456 789 0123</td>
+                  <td data-label="Status">
+                    <span class="status-badge verified">Verified</span>
+                  </td>
+                  <td data-label="Role">Manager</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="First Name">Emily</td>
+                  <td data-label="Last Name">Brown</td>
+                  <td data-label="Email">emily.brown@example.com</td>
+                  <td data-label="Mobile">+1 567 890 1234</td>
+                  <td data-label="Status">
+                    <span class="status-badge suspended">Suspended</span>
+                  </td>
+                  <td data-label="Role">User</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="First Name">Robert</td>
+                  <td data-label="Last Name">Davis</td>
+                  <td data-label="Email">robert.davis@example.com</td>
+                  <td data-label="Mobile">+1 678 901 2345</td>
+                  <td data-label="Status">
+                    <span class="status-badge verified">Verified</span>
+                  </td>
+                  <td data-label="Role">Admin</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="First Name">Lisa</td>
+                  <td data-label="Last Name">Wilson</td>
+                  <td data-label="Email">lisa.wilson@example.com</td>
+                  <td data-label="Mobile">+1 789 012 3456</td>
+                  <td data-label="Status">
+                    <span class="status-badge pending">Pending</span>
+                  </td>
+                  <td data-label="Role">User</td>
+                  <td data-label="Actions">
+                    <div class="action-menu-container">
+                      <button class="action-trigger" aria-label="More actions">
+                        <i class="ph ph-dots-three-vertical"></i>
+                      </button>
+                      <div class="action-menu">
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pencil"></i> Edit
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-trash"></i> Delete
+                        </a>
+                        <a href="#" class="action-item">
+                          <i class="ph ph-pause-circle"></i> Suspend
+                        </a>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="pagination-btn" aria-label="Previous page">
+              <i class="ph ph-caret-left"></i>
+            </button>
+            <div class="pagination-numbers">
+              <button class="page-number active">1</button>
+              <button class="page-number">2</button>
+              <button class="page-number">3</button>
+              <span class="pagination-ellipsis">...</span>
+              <button class="page-number">10</button>
+            </div>
+            <button class="pagination-btn" aria-label="Next page">
+              <i class="ph ph-caret-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Action menu toggle functionality
+      document.querySelectorAll('.action-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation()
+          const menu = this.nextElementSibling
+
+          // Close other menus
+          document.querySelectorAll('.action-menu.active').forEach((m) => {
+            if (m !== menu) m.classList.remove('active')
+          })
+
+          menu.classList.toggle('active')
+        })
+      })
+
+      // Close menus when clicking outside
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.action-menu').forEach((menu) => {
+          menu.classList.remove('active')
+        })
+      })
+
+      // Prevent menu closing when clicking inside
+      document.querySelectorAll('.action-menu').forEach((menu) => {
+        menu.addEventListener('click', function (e) {
+          e.stopPropagation()
+        })
+      })
+    </script>
+  </body>
+</html>

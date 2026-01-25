@@ -1,0 +1,112 @@
+<div class="dashboard-container" (click)="closeAllMenus()">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    "
+  >
+    <h1 style="font-size: 1.5rem; color: #333; font-weight: 600">
+      Vehicles
+    </h1>
+        <button
+          (click)="onCreate()"
+          style="
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+          "
+        >
+          <i class="ph ph-plus"></i> Add Vehicle
+        </button>
+      </div>
+    
+      <div class="card table-card">
+        <div class="table-wrapper">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Year</th>
+                <th>Mileage</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+                    <tbody>
+                      @for (vehicle of vehicles; track vehicle.id) {
+                        <tr>
+                          <td data-label="Title" style="font-weight: 600;">
+                            {{ vehicle.title }}
+                            @if (vehicle.featured) {
+                              <i class="ph ph-star-fill" style="color: gold; margin-left: 5px;" title="Featured"></i>
+                            }
+                          </td>
+                          <td data-label="Price">${{ vehicle.price | number }}</td>
+                          <td data-label="Year">{{ vehicle.year }}</td>
+                          <td data-label="Mileage">{{ vehicle.mileage | number }} mi</td>
+                          <td data-label="Status">
+                            <span class="status-badge"
+                                  [ngClass]="{
+                                    'verified': vehicle.status === 'FOR_SALE',
+                                    'suspended': vehicle.status === 'SOLD',
+                                    'pending': vehicle.status === 'DRAFT'
+                                  }">
+                              {{ vehicle.status.replace('_', ' ') }}
+                            </span>
+                          </td>
+                          <td data-label="Location">{{ vehicle.location }}</td>
+                          <td data-label="Actions">
+                            <div class="action-menu-container">
+                              <button class="action-trigger" aria-label="More actions" (click)="toggleMenu(vehicle, $event)">
+                                <i class="ph ph-dots-three-vertical"></i>
+                              </button>
+                              <div class="action-menu" [class.active]="vehicle.isMenuOpen" (click)="$event.stopPropagation()">
+                                <a href="javascript:void(0)" class="action-item" (click)="onEdit(vehicle)">
+                                  <i class="ph ph-pencil"></i> Edit
+                                </a>
+                                <a href="javascript:void(0)" class="action-item" (click)="onDelete(vehicle)">
+                                  <i class="ph ph-trash"></i> Delete
+                                </a>
+                                @if (vehicle.status === 'FOR_SALE') {
+                                  <a href="javascript:void(0)" class="action-item">
+                                    <i class="ph ph-tag"></i> Mark as Sold
+                                  </a>
+                                }
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      }
+                    </tbody>
+            
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="pagination-btn" aria-label="Previous page">
+            <i class="ph ph-caret-left"></i>
+          </button>
+          <div class="pagination-numbers">
+            <button class="page-number active">1</button>
+            <button class="page-number">2</button>
+            <button class="page-number">3</button>
+            <span class="pagination-ellipsis">...</span>
+          </div>
+          <button class="pagination-btn" aria-label="Next page">
+            <i class="ph ph-caret-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>

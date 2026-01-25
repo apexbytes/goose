@@ -1,0 +1,94 @@
+<div class="dashboard-container" (click)="closeAllMenus()">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    "
+  >
+    <h1 style="font-size: 1.5rem; color: #333; font-weight: 600">
+      Testimonials
+    </h1>
+    <button
+      (click)="onCreate()"
+      style="
+        background: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      "
+    >
+      <i class="ph ph-plus"></i> Add Testimonial
+    </button>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrapper">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Message</th>
+            <th>Rating</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (testimonial of testimonials; track testimonial.id) {
+            <tr>
+              <td data-label="Name" style="font-weight: 600;">{{ testimonial.name }}</td>
+              <td data-label="Message" style="max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ testimonial.message }}</td>
+              <td data-label="Rating">
+                <div style="display: flex; gap: 2px;">
+                  @for (star of getStars(testimonial.rating); track $index) {
+                    <i class="ph ph-star-fill" style="color: gold; font-size: 0.9rem;"></i>
+                  }
+                </div>
+              </td>
+              <td data-label="Status">
+                <span class="status-badge"
+                      [ngClass]="{
+                        'verified': testimonial.status === 'PUBLISHED',
+                        'pending': testimonial.status === 'PENDING',
+                        'suspended': testimonial.status === 'REJECTED' || testimonial.status === 'DRAFT'
+                      }">
+                  {{ testimonial.status }}
+                </span>
+              </td>
+              <td data-label="Created At">{{ testimonial.createdAt | date:'mediumDate' }}</td>
+              <td data-label="Actions">
+                <div class="action-menu-container">
+                  <button class="action-trigger" aria-label="More actions" (click)="toggleMenu(testimonial, $event)">
+                    <i class="ph ph-dots-three-vertical"></i>
+                  </button>
+                  <div class="action-menu" [class.active]="testimonial.isMenuOpen" (click)="$event.stopPropagation()">
+                    <a href="javascript:void(0)" class="action-item" (click)="onEdit(testimonial)">
+                      <i class="ph ph-pencil"></i> Edit
+                    </a>
+                    <a href="javascript:void(0)" class="action-item" (click)="onDelete(testimonial)">
+                      <i class="ph ph-trash"></i> Delete
+                    </a>
+                    @if (testimonial.status === 'PENDING') {
+                      <a href="javascript:void(0)" class="action-item">
+                        <i class="ph ph-check-circle"></i> Approve
+                      </a>
+                    }
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

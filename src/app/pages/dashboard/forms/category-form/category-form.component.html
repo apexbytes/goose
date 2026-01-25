@@ -1,0 +1,48 @@
+<div class="dialog-header">
+  <h4>{{ isEditMode ? 'Edit Category' : 'Create Category' }}</h4>
+  <a class="close_dialog" (click)="onCancel()">
+    <i class="ph ph-x"></i>
+  </a>
+</div>
+
+<div class="dialog-content">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-layout">
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Name *</label>
+          <input type="text" class="form-input" formControlName="name" placeholder="Category name">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Slug *</label>
+          <input type="text" class="form-input" formControlName="slug" placeholder="category-slug">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Parent Category ID</label>
+          <input type="text" class="form-input" formControlName="parentId" placeholder="Optional parent ID">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" formControlName="description" rows="4" placeholder="Category description..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        <i class="ph ph-check"></i> {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <i class="ph ph-x"></i> Cancel
+      </button>
+    </div>
+  </form>
+</div>

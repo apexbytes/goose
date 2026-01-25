@@ -1,0 +1,38 @@
+.auth-card {
+  width: 420px;
+  max-width: 100%;
+  padding: 28px;
+  border-radius: var(--border-radius);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.auth-brand .logo {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.auth-aux {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.form-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.muted-link {
+  color: #667085;
+  font-size: 0.9rem;
+  text-decoration: none;
+}

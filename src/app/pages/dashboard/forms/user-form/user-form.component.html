@@ -1,0 +1,113 @@
+<div class="dialog-header">
+  <h4>{{ isEditMode ? 'Edit User' : 'Create User' }}</h4>
+  <a class="close_dialog" (click)="onCancel()">
+    <i class="ph ph-x"></i>
+  </a>
+</div>
+
+<div class="dialog-content">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-layout">
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input type="text" class="form-input" formControlName="firstName" placeholder="John">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input type="text" class="form-input" formControlName="lastName" placeholder="Doe">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <input type="text" class="form-input" formControlName="username" placeholder="johndoe">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" class="form-input" formControlName="email" placeholder="john@example.com">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" class="form-input" formControlName="mobileNumber" placeholder="+1 (555) 000-0000">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Company Name</label>
+          <input type="text" class="form-input" formControlName="companyName" placeholder="Acme Inc.">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" class="form-input" formControlName="city" placeholder="New York">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <input type="text" class="form-input" formControlName="country" placeholder="USA">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Status *</label>
+          <select class="form-select" formControlName="status">
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+            <option value="BLOCKED">Blocked</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Bio</label>
+      <textarea class="form-textarea" formControlName="bio" rows="4" placeholder="User bio..."></textarea>
+    </div>
+
+    <!-- File Upload Section (Full Width) -->
+    <div class="form-group">
+      <label class="form-label">Avatar</label>
+      <div class="file-upload-wrapper">
+        <input type="file" class="file-input" accept="image/*">
+        <div class="file-upload-area">
+          <i class="ph ph-cloud-arrow-up"></i>
+          <p>
+            Drag and drop avatar here or
+            <span class="file-upload-link">click to browse</span>
+          </p>
+          <small>Supported formats: JPG, PNG (Max 2MB)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        <i class="ph ph-check"></i> {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <i class="ph ph-x"></i> Cancel
+      </button>
+    </div>
+  </form>
+</div>

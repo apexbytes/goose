@@ -1,0 +1,104 @@
+<div class="dashboard-container" (click)="closeAllMenus()">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    "
+  >
+    <h1 style="font-size: 1.5rem; color: #333; font-weight: 600">
+      Blogs
+    </h1>
+    <button
+      (click)="onCreate()"
+      style="
+        background: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      "
+    >
+      <i class="ph ph-plus"></i> Create Blog
+    </button>
+  </div>
+
+  <div class="card table-card">
+    <div class="table-wrapper">
+      <table class="responsive-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Views</th>
+            <th>Created At</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (blog of blogs; track blog.id) {
+            <tr>
+              <td data-label="Title" style="font-weight: 600;">
+                {{ blog.title }}
+                @if (blog.featured) {
+                  <i class="ph ph-star-fill" style="color: gold; margin-left: 5px;" title="Featured"></i>
+                }
+              </td>
+              <td data-label="Author">{{ blog.author?.username || 'Unknown' }}</td>
+              <td data-label="Status">
+                <span class="status-badge"
+                      [ngClass]="{
+                        'verified': blog.status === 'PUBLISHED',
+                        'pending': blog.status === 'DRAFT',
+                        'suspended': blog.status === 'ARCHIVED'
+                      }">
+                  {{ blog.status }}
+                </span>
+              </td>
+              <td data-label="Views">{{ blog.viewsCount }}</td>
+              <td data-label="Created At">{{ blog.createdAt | date:'mediumDate' }}</td>
+              <td data-label="Actions">
+                <div class="action-menu-container">
+                  <button class="action-trigger" aria-label="More actions" (click)="toggleMenu(blog, $event)">
+                    <i class="ph ph-dots-three-vertical"></i>
+                  </button>
+                  <div class="action-menu" [class.active]="blog.isMenuOpen" (click)="$event.stopPropagation()">
+                    <a href="javascript:void(0)" class="action-item" (click)="onEdit(blog)">
+                      <i class="ph ph-pencil"></i> Edit
+                    </a>
+                    <a href="javascript:void(0)" class="action-item" (click)="onDelete(blog)">
+                      <i class="ph ph-trash"></i> Delete
+                    </a>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="pagination-btn" aria-label="Previous page">
+        <i class="ph ph-caret-left"></i>
+      </button>
+      <div class="pagination-numbers">
+        <button class="page-number active">1</button>
+        <button class="page-number">2</button>
+        <button class="page-number">3</button>
+        <span class="pagination-ellipsis">...</span>
+      </div>
+      <button class="pagination-btn" aria-label="Next page">
+        <i class="ph ph-caret-right"></i>
+      </button>
+    </div>
+  </div>
+</div>

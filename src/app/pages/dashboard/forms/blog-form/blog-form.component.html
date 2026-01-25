@@ -1,0 +1,81 @@
+<div class="dialog-header">
+  <h4>{{ isEditMode ? 'Edit Blog Post' : 'Create Blog Post' }}</h4>
+  <a class="close_dialog" (click)="onCancel()">
+    <i class="ph ph-x"></i>
+  </a>
+</div>
+
+<div class="dialog-content">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-layout">
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input type="text" class="form-input" formControlName="title" placeholder="Post title">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Slug *</label>
+          <input type="text" class="form-input" formControlName="slug" placeholder="post-slug">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Status *</label>
+          <select class="form-select" formControlName="status">
+            <option value="DRAFT">Draft</option>
+            <option value="PUBLISHED">Published</option>
+            <option value="ARCHIVED">Archived</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-col" style="justify-content: center;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <div class="checkbox-group">
+            <input type="checkbox" id="featured" class="form-checkbox" formControlName="featured">
+            <label for="featured" class="checkbox-label">Featured Post</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Excerpt</label>
+      <textarea class="form-textarea" formControlName="excerpt" rows="2" placeholder="Short summary..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Content *</label>
+      <textarea class="form-textarea" formControlName="content" rows="6" placeholder="Main content..."></textarea>
+    </div>
+
+    <!-- File Upload Section (Full Width) -->
+    <div class="form-group">
+      <label class="form-label">Banner Image</label>
+      <div class="file-upload-wrapper">
+        <input type="file" class="file-input" accept="image/*">
+        <div class="file-upload-area">
+          <i class="ph ph-cloud-arrow-up"></i>
+          <p>
+            Drag and drop your banner here or
+            <span class="file-upload-link">click to browse</span>
+          </p>
+          <small>Supported formats: JPG, PNG (Max 5MB)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        <i class="ph ph-check"></i> {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <i class="ph ph-x"></i> Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,98 @@
+<main class="card auth-card" role="main" aria-labelledby="loginHeading">
+  <div class="auth-brand">
+    <div class="logo">
+      <img src="/goose.png" width="40" alt="Goose Logo">
+      Goose
+    </div>
+  </div>
+
+  <h1
+    id="loginHeading"
+    style="font-size: 1.25rem; margin-bottom: 8px; color: #111"
+  >
+    Sign in to your account
+  </h1>
+  <p style="color: #6b7280; margin-bottom: 18px">
+    Enter your credentials to access the dashboard.
+  </p>
+
+  <form id="loginForm" novalidate>
+    <div class="form-group">
+      <label for="email" class="form-label">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        class="form-input"
+        placeholder="name@example.com"
+        required
+        aria-required="true"
+      />
+      <small class="form-error" id="emailError" style="display: none"
+      >Please enter a valid email address</small
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="password" class="form-label">Password</label>
+      <div class="password-wrapper">
+        <input
+          id="password"
+          name="password"
+          type="password"
+          class="form-input"
+          placeholder="Your password"
+          required
+          aria-required="true"
+          aria-describedby="passwordHint"
+        />
+        <button
+          type="button"
+          class="password-toggle"
+          aria-label="Toggle password visibility"
+        >
+          <i class="ph ph-eye"></i>
+        </button>
+      </div>
+      <small id="passwordHint" class="form-hint"
+      >Use at least 8 characters.</small
+      >
+      <small class="form-error" id="passwordError" style="display: none"
+      >Password is required</small
+      >
+    </div>
+
+    <div
+      style="display: flex; align-items: center; gap: 12px; margin-top: 8px"
+    >
+      <div class="checkbox-group" style="margin: 0">
+        <input type="checkbox" id="remember" class="form-checkbox" />
+        <label for="remember" class="checkbox-label">Remember me</label>
+      </div>
+      <div style="margin-left: auto">
+        <a href="#" class="muted-link">Forgot password?</a>
+      </div>
+    </div>
+
+    <div
+      class="form-actions"
+      style="padding: 18px 0 0 0; border-top: none; margin-top: 20px"
+    >
+      <button type="submit" class="btn btn-primary" >
+        Sign in
+      </button>
+    </div>
+
+    <div class="form-foot" style="margin-top: 12px">
+          <span style="color: #6b7280; font-size: 0.95rem"
+          >Don't have an account?</span
+          >
+      <a
+        routerLink="/d/home"
+        class="btn btn-secondary"
+        style="padding: 8px 12px; font-size: 0.9rem"
+      >Dashboard</a
+      >
+    </div>
+  </form>
+</main>

@@ -1,0 +1,122 @@
+<div class="dialog-header">
+  <h4>{{ isEditMode ? 'Edit Vehicle' : 'Add Vehicle' }}</h4>
+  <a class="close_dialog" (click)="onCancel()">
+    <i class="ph ph-x"></i>
+  </a>
+</div>
+
+<div class="dialog-content">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-layout">
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Title *</label>
+          <input type="text" class="form-input" formControlName="title" placeholder="e.g. 2023 Toyota Camry">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Price *</label>
+          <input type="number" class="form-input" formControlName="price" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Year *</label>
+          <input type="number" class="form-input" formControlName="year" placeholder="2023">
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Mileage *</label>
+          <input type="number" class="form-input" formControlName="mileage" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Transmission *</label>
+          <select class="form-select" formControlName="transmission">
+            <option value="AUTOMATIC">Automatic</option>
+            <option value="MANUAL">Manual</option>
+            <option value="CVT">CVT</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Fuel Type *</label>
+          <select class="form-select" formControlName="fuelType">
+            <option value="PETROL">Petrol</option>
+            <option value="DIESEL">Diesel</option>
+            <option value="ELECTRIC">Electric</option>
+            <option value="HYBRID">Hybrid</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Status *</label>
+          <select class="form-select" formControlName="status">
+            <option value="FOR_SALE">For Sale</option>
+            <option value="SOLD">Sold</option>
+            <option value="DRAFT">Draft</option>
+            <option value="DELETED">Deleted</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-col">
+        <div class="form-group">
+          <label class="form-label">Location *</label>
+          <input type="text" class="form-input" formControlName="location" placeholder="e.g. New York, NY">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" formControlName="description" rows="4" placeholder="Vehicle details..."></textarea>
+    </div>
+
+    <!-- File Upload Section (Full Width) -->
+    <div class="form-group">
+      <label class="form-label">Images</label>
+      <div class="file-upload-wrapper">
+        <input type="file" class="file-input" multiple accept="image/*">
+        <div class="file-upload-area">
+          <i class="ph ph-cloud-arrow-up"></i>
+          <p>
+            Drag and drop your images here or
+            <span class="file-upload-link">click to browse</span>
+          </p>
+          <small>Supported formats: JPG, PNG (Max 5MB each)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="checkbox-group">
+        <input type="checkbox" id="featured" class="form-checkbox" formControlName="featured">
+        <label for="featured" class="checkbox-label">Featured Listing</label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+        <i class="ph ph-check"></i> {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        <i class="ph ph-x"></i> Cancel
+      </button>
+    </div>
+  </form>
+</div>

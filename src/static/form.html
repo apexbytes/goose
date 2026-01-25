@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Components - Shufti Dashboard</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="sidebar">
+      <div class="logo"><i class="ph ph-circle-notch"></i> Shufti</div>
+
+      <div class="nav-item-with-toggle">
+        <a href="index.html" class="nav-link">
+          <i class="ph ph-squares-four"></i> Dashboard
+        </a>
+        <button class="floating-toggle" aria-label="Toggle sidebar">
+          <i class="ph ph-caret-right"></i>
+        </button>
+      </div>
+      <a href="customers.html" class="nav-link">
+        <i class="ph ph-users"></i> Customers
+      </a>
+      <a href="#" class="nav-link"> <i class="ph ph-file-text"></i> Reports </a>
+      <a href="#" class="nav-link">
+        <i class="ph ph-magnifying-glass"></i> Manual Review
+      </a>
+      <a href="#" class="nav-link">
+        <i class="ph ph-credit-card"></i> Billing
+      </a>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-link">
+          <i class="ph ph-chat-centered-text"></i> Feedback
+        </a>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <header>
+        <div class="search-bar">
+          <i class="ph ph-magnifying-glass"></i>
+          <input
+            type="text"
+            placeholder="Search any Reference/Email/Name/Customer ID"
+          />
+        </div>
+        <div class="header-actions">
+          <span>Production Account</span>
+          <i
+            class="ph ph-toggle-right"
+            style="color: var(--success); font-size: 1.5rem"
+          ></i>
+          <i class="ph ph-gift" style="font-size: 1.2rem"></i>
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div
+              style="
+                width: 30px;
+                height: 30px;
+                background: orange;
+                border-radius: 50%;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+              "
+            >
+              H
+            </div>
+            <span style="font-size: 0.9rem">Haris Rehman</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-container">
+        <h1
+          style="
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 30px;
+          "
+        >
+          Form Components Library
+        </h1>
+
+        <!-- TEXT INPUTS SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Text Inputs</h2>
+
+          <div class="form-group">
+            <label for="text-input" class="form-label">Text Input</label>
+            <input
+              type="text"
+              id="text-input"
+              class="form-input"
+              placeholder="Enter text here"
+            />
+            <small class="form-hint"
+              >This is a helper text for additional information</small
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email-input" class="form-label">Email Input</label>
+            <input
+              type="email"
+              id="email-input"
+              class="form-input"
+              placeholder="name@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password-input" class="form-label"
+              >Password Input</label
+            >
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password-input"
+                class="form-input"
+                placeholder="Enter password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                aria-label="Toggle password visibility"
+              >
+                <i class="ph ph-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone-input" class="form-label">Phone Number</label>
+            <input
+              type="tel"
+              id="phone-input"
+              class="form-input"
+              placeholder="+1 (555) 000-0000"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="url-input" class="form-label">URL Input</label>
+            <input
+              type="url"
+              id="url-input"
+              class="form-input"
+              placeholder="https://example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="disabled-input" class="form-label"
+              >Disabled Input</label
+            >
+            <input
+              type="text"
+              id="disabled-input"
+              class="form-input"
+              placeholder="This field is disabled"
+              disabled
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="error-input" class="form-label">Input with Error</label>
+            <input
+              type="text"
+              id="error-input"
+              class="form-input is-error"
+              placeholder="This field has an error"
+              value="Invalid entry"
+            />
+            <small class="form-error"
+              >This field is required and has validation errors</small
+            >
+          </div>
+        </div>
+
+        <!-- TEXTAREA SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Textarea</h2>
+
+          <div class="form-group">
+            <label for="textarea" class="form-label">Multi-line Text</label>
+            <textarea
+              id="textarea"
+              class="form-textarea"
+              placeholder="Enter your message here..."
+              rows="4"
+            ></textarea>
+            <small class="form-hint"
+              >Character count: <span id="char-count">0</span>/500</small
+            >
+          </div>
+        </div>
+
+        <!-- SELECT FIELDS SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Select Fields</h2>
+
+          <div class="form-group">
+            <label for="select-basic" class="form-label">Basic Select</label>
+            <select id="select-basic" class="form-select">
+              <option value="">Select an option</option>
+              <option value="option1">Option 1</option>
+              <option value="option2">Option 2</option>
+              <option value="option3">Option 3</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-disabled" class="form-label"
+              >Disabled Select</label
+            >
+            <select id="select-disabled" class="form-select" disabled>
+              <option value="">Select an option</option>
+              <option value="option1">Option 1</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-grouped" class="form-label"
+              >Grouped Select</label
+            >
+            <select id="select-grouped" class="form-select">
+              <option value="">Select a country</option>
+              <optgroup label="North America">
+                <option value="usa">United States</option>
+                <option value="canada">Canada</option>
+                <option value="mexico">Mexico</option>
+              </optgroup>
+              <optgroup label="Europe">
+                <option value="uk">United Kingdom</option>
+                <option value="france">France</option>
+                <option value="germany">Germany</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- CHECKBOXES SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Checkboxes</h2>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input type="checkbox" id="checkbox1" class="form-checkbox" />
+              <label for="checkbox1" class="checkbox-label">Option 1</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="checkbox2"
+                class="form-checkbox"
+                checked
+              />
+              <label for="checkbox2" class="checkbox-label"
+                >Option 2 (Checked)</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="checkbox3"
+                class="form-checkbox"
+                disabled
+              />
+              <label for="checkbox3" class="checkbox-label"
+                >Option 3 (Disabled)</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <h3 style="font-size: 0.95rem; margin-bottom: 12px; color: #333">
+              Multiple Checkboxes
+            </h3>
+            <div class="checkbox-group">
+              <input type="checkbox" id="feature1" class="form-checkbox" />
+              <label for="feature1" class="checkbox-label">KYB Service</label>
+            </div>
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="feature2"
+                class="form-checkbox"
+                checked
+              />
+              <label for="feature2" class="checkbox-label">AML Screening</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="feature3" class="form-checkbox" />
+              <label for="feature3" class="checkbox-label"
+                >Document Verification</label
+              >
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="feature4" class="form-checkbox" />
+              <label for="feature4" class="checkbox-label"
+                >Facial Biometrics</label
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- RADIO BUTTONS SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Radio Buttons</h2>
+
+          <div class="form-group">
+            <h3 style="font-size: 0.95rem; margin-bottom: 12px; color: #333">
+              Account Type
+            </h3>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="radio1"
+                name="account-type"
+                class="form-radio"
+                value="personal"
+              />
+              <label for="radio1" class="radio-label">Personal Account</label>
+            </div>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="radio2"
+                name="account-type"
+                class="form-radio"
+                value="business"
+                checked
+              />
+              <label for="radio2" class="radio-label">Business Account</label>
+            </div>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="radio3"
+                name="account-type"
+                class="form-radio"
+                value="enterprise"
+              />
+              <label for="radio3" class="radio-label">Enterprise Account</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOGGLE SWITCHES SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Toggle Switches</h2>
+
+          <div class="form-group">
+            <div class="toggle-group">
+              <input type="checkbox" id="toggle1" class="form-toggle" />
+              <label for="toggle1" class="toggle-label"
+                >Enable Notifications</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="toggle-group">
+              <input type="checkbox" id="toggle2" class="form-toggle" checked />
+              <label for="toggle2" class="toggle-label"
+                >Two-Factor Authentication</label
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="toggle-group">
+              <input
+                type="checkbox"
+                id="toggle3"
+                class="form-toggle"
+                disabled
+              />
+              <label for="toggle3" class="toggle-label">Disabled Toggle</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATE & TIME SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Date & Time Inputs</h2>
+
+          <div class="form-group">
+            <label for="date-input" class="form-label">Date</label>
+            <input type="date" id="date-input" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="time-input" class="form-label">Time</label>
+            <input type="time" id="time-input" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="datetime-input" class="form-label">Date & Time</label>
+            <input
+              type="datetime-local"
+              id="datetime-input"
+              class="form-input"
+            />
+          </div>
+        </div>
+
+        <!-- FILE UPLOAD SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">File Upload</h2>
+
+          <div class="form-group">
+            <label for="file-input" class="form-label"
+              >Single File Upload</label
+            >
+            <div class="file-upload-wrapper">
+              <input
+                type="file"
+                id="file-input"
+                class="file-input"
+                accept="image/*"
+              />
+              <div class="file-upload-area">
+                <i class="ph ph-cloud-arrow-up"></i>
+                <p>
+                  Drag and drop your file here or
+                  <span class="file-upload-link">click to browse</span>
+                </p>
+                <small>Supported formats: JPG, PNG, PDF (Max 5MB)</small>
+              </div>
+            </div>
+            <div id="file-preview" class="file-preview"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="multi-file-input" class="form-label"
+              >Multiple Files Upload</label
+            >
+            <div class="file-upload-wrapper">
+              <input
+                type="file"
+                id="multi-file-input"
+                class="file-input"
+                multiple
+                accept="image/*"
+              />
+              <div class="file-upload-area">
+                <i class="ph ph-cloud-arrow-up"></i>
+                <p>
+                  Upload multiple files
+                  <span class="file-upload-link">click to browse</span>
+                </p>
+                <small>Supported formats: JPG, PNG, PDF (Max 5MB each)</small>
+              </div>
+            </div>
+            <div id="multi-file-preview" class="file-preview-grid"></div>
+          </div>
+        </div>
+
+        <!-- FORM BUTTONS SECTION -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Buttons</h2>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <button class="btn btn-primary">
+              <i class="ph ph-plus"></i> Primary Button
+            </button>
+            <button class="btn btn-secondary">
+              <i class="ph ph-floppy-disk"></i> Secondary Button
+            </button>
+            <button class="btn btn-danger">
+              <i class="ph ph-trash"></i> Danger Button
+            </button>
+            <button class="btn btn-success">
+              <i class="ph ph-check"></i> Success Button
+            </button>
+            <button class="btn btn-primary" disabled>Disabled Button</button>
+          </div>
+        </div>
+
+        <!-- FORM LAYOUT EXAMPLE -->
+        <div class="card form-section">
+          <h2 class="form-section-title">Complete Form Example</h2>
+
+          <form class="form-layout">
+            <div class="form-row">
+              <div class="form-col">
+                <div class="form-group">
+                  <label for="fname" class="form-label">First Name *</label>
+                  <input
+                    type="text"
+                    id="fname"
+                    class="form-input"
+                    placeholder="John"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-col">
+                <div class="form-group">
+                  <label for="lname" class="form-label">Last Name *</label>
+                  <input
+                    type="text"
+                    id="lname"
+                    class="form-input"
+                    placeholder="Doe"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-col">
+                <div class="form-group">
+                  <label for="form-email" class="form-label">Email *</label>
+                  <input
+                    type="email"
+                    id="form-email"
+                    class="form-input"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-col">
+                <div class="form-group">
+                  <label for="form-phone" class="form-label">Phone</label>
+                  <input
+                    type="tel"
+                    id="form-phone"
+                    class="form-input"
+                    placeholder="+1 (555) 000-0000"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-company" class="form-label">Company</label>
+              <input
+                type="text"
+                id="form-company"
+                class="form-input"
+                placeholder="Your company name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="form-role" class="form-label">Role *</label>
+              <select id="form-role" class="form-select" required>
+                <option value="">Select a role</option>
+                <option value="admin">Admin</option>
+                <option value="manager">Manager</option>
+                <option value="user">User</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-bio" class="form-label">Biography</label>
+              <textarea
+                id="form-bio"
+                class="form-textarea"
+                placeholder="Tell us about yourself..."
+                rows="4"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <h3 style="font-size: 0.95rem; margin-bottom: 12px; color: #333">
+                Services
+              </h3>
+              <div class="checkbox-group">
+                <input type="checkbox" id="service1" class="form-checkbox" />
+                <label for="service1" class="checkbox-label">KYB Service</label>
+              </div>
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="service2"
+                  class="form-checkbox"
+                  checked
+                />
+                <label for="service2" class="checkbox-label"
+                  >AML Screening</label
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="terms"
+                  class="form-checkbox"
+                  required
+                />
+                <label for="terms" class="checkbox-label"
+                  >I agree to the
+                  <span style="color: var(--primary); cursor: pointer"
+                    >Terms and Conditions</span
+                  ></label
+                >
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="ph ph-check"></i> Submit
+              </button>
+              <button type="reset" class="btn btn-secondary">
+                <i class="ph ph-x"></i> Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Character counter for textarea
+      const textarea = document.getElementById('textarea')
+      const charCount = document.getElementById('char-count')
+      textarea.addEventListener('input', function () {
+        charCount.textContent = this.value.length
+      })
+
+      // Password toggle
+      document.querySelectorAll('.password-toggle').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const input = this.parentElement.querySelector('.form-input')
+          const type = input.type === 'password' ? 'text' : 'password'
+          input.type = type
+          this.querySelector('i').classList.toggle('ph-eye')
+          this.querySelector('i').classList.toggle('ph-eye-slash')
+        })
+      })
+
+      // File upload preview
+      function setupFilePreview(inputId, previewId, isMultiple = false) {
+        const input = document.getElementById(inputId)
+        const preview = document.getElementById(previewId)
+
+        input.addEventListener('change', function () {
+          preview.innerHTML = ''
+          const files = this.files
+
+          if (files.length === 0) return
+
+          if (isMultiple) {
+            Array.from(files).forEach((file) => {
+              const reader = new FileReader()
+              reader.onload = function (e) {
+                const fileItem = document.createElement('div')
+                fileItem.className = 'file-item'
+                fileItem.innerHTML = `
+                                <img src="${e.target.result}" alt="${
+                  file.name
+                }">
+                                <div class="file-info">
+                                    <p class="file-name">${file.name}</p>
+                                    <p class="file-size">${(
+                                      file.size / 1024
+                                    ).toFixed(2)} KB</p>
+                                </div>
+                            `
+                preview.appendChild(fileItem)
+              }
+              reader.readAsDataURL(file)
+            })
+          } else {
+            const file = files[0]
+            const reader = new FileReader()
+            reader.onload = function (e) {
+              const fileItem = document.createElement('div')
+              fileItem.className = 'file-preview-single'
+              fileItem.innerHTML = `
+                            <img src="${e.target.result}" alt="${file.name}">
+                            <div class="file-info">
+                                <p class="file-name">${file.name}</p>
+                                <p class="file-size">${(
+                                  file.size / 1024
+                                ).toFixed(2)} KB</p>
+                                <button type="button" class="btn-remove">Remove</button>
+                            </div>
+                        `
+              const removeBtn = fileItem.querySelector('.btn-remove')
+              removeBtn.addEventListener('click', function () {
+                input.value = ''
+                preview.innerHTML = ''
+              })
+              preview.appendChild(fileItem)
+            }
+            reader.readAsDataURL(file)
+          }
+        })
+
+        // Drag and drop
+        const wrapper = input.closest('.file-upload-wrapper')
+        wrapper.addEventListener('dragover', (e) => {
+          e.preventDefault()
+          wrapper.classList.add('dragover')
+        })
+        wrapper.addEventListener('dragleave', () => {
+          wrapper.classList.remove('dragover')
+        })
+        wrapper.addEventListener('drop', (e) => {
+          e.preventDefault()
+          wrapper.classList.remove('dragover')
+          input.files = e.dataTransfer.files
+          input.dispatchEvent(new Event('change'))
+        })
+      }
+
+      setupFilePreview('file-input', 'file-preview', false)
+      setupFilePreview('multi-file-input', 'multi-file-preview', true)
+    </script>
+  </body>
+</html>

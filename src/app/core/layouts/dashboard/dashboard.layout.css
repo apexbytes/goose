@@ -1,0 +1,173 @@
+:host {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  background-color: var(--bg-color);
+  transition: grid-template-columns 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:host.collapsed {
+  grid-template-columns: 80px 1fr;
+}
+
+/* Sidebar Styles Overrides */
+.sidebar {
+  /* Inherits other props from global styles.css */
+  transition: padding 0.3s ease;
+  overflow: visible;
+}
+
+:host.collapsed .sidebar {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Logo Styles */
+.logo {
+  transition: margin-bottom 0.3s ease, justify-content 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+:host.collapsed .logo {
+  justify-content: center;
+  margin-bottom: 20px; /* Adjust spacing if needed */
+  gap: 0;
+}
+
+.logo span {
+  opacity: 1;
+  max-width: 150px;
+  transition: opacity 0.2s ease, max-width 0.3s ease;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host.collapsed .logo span {
+  opacity: 0;
+  max-width: 0;
+  margin-left: 0;
+}
+
+/* Navigation Links */
+.nav-link {
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+:host.collapsed .nav-link {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 0;
+}
+
+.nav-link i {
+  min-width: 24px; /* Ensure icon doesn't shrink */
+  display: flex;
+  justify-content: center;
+}
+
+.nav-link span {
+  opacity: 1;
+  max-width: 150px;
+  transition: opacity 0.2s ease, max-width 0.3s ease, margin-left 0.3s ease;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+:host.collapsed .nav-link span {
+  opacity: 0;
+  max-width: 0;
+  margin-left: 0; /* Remove gap */
+}
+
+/* Toggle Button Rotation */
+.floating-toggle {
+  transition: transform 0.4s ease;
+}
+
+:host.collapsed .floating-toggle {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* User Dropdown Styles */
+.user-dropdown-wrapper {
+  position: relative;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+  user-select: none;
+}
+
+.user-info:hover {
+  background-color: #f7fafc;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-width: 180px;
+  padding: 8px 0;
+  z-index: 50;
+  border: 1px solid #e2e8f0;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  color: #4a5568;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: #f7fafc;
+  color: #2d3748;
+}
+
+.dropdown-item i {
+  font-size: 1.1rem;
+}
+
+.dropdown-item.danger {
+  color: #e53e3e;
+}
+
+.dropdown-item.danger:hover {
+  background-color: #fff5f5;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 4px 0;
+}
